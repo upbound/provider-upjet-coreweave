@@ -20,6 +20,9 @@ spec:
     serviceCidrName: service-cidr
     internalLbCidrNames:
     - internal-lb-cidr
+  writeConnectionSecretToRef:
+    name: example-cluster
+    namespace: upbound-system
 
 ---
 

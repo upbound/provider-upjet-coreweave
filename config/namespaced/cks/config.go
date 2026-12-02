@@ -6,6 +6,8 @@ package cks
 
 import (
 	"github.com/crossplane/upjet/v2/pkg/config"
+
+	"github.com/upbound/provider-coreweave/config/common"
 )
 
 // Configure configures the cks group.
@@ -19,5 +21,9 @@ func Configure(p *config.Provider) {
 			TerraformName: "coreweave_cks_cluster",
 			Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("id",true)`,
 		}
+
+		// Note: api_server_endpoint is not sensitive, but the connection secret
+		// gives provider-kubernetes a ready-to-use credential-less kubeconfig.
+		r.Sensitive.AdditionalConnectionDetailsFn = common.CKSClusterBuildKubeconfig
 	})
 }
