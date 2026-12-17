@@ -187,7 +187,29 @@ type InitialAccessConfigurationRequestIPACLParameters struct {
 	DenyCidrs []*string `json:"denyCidrs,omitempty" tf:"deny_cidrs,omitempty"`
 }
 
-type NamespaceInitParameters struct {
+type PolicySetsRulesInitParameters struct {
+
+	// (String) CEL expression evaluated against the request identity and context.
+	// CEL expression evaluated against the request identity and context.
+	Expression *string `json:"expression,omitempty" tf:"expression,omitempty"`
+}
+
+type PolicySetsRulesObservation struct {
+
+	// (String) CEL expression evaluated against the request identity and context.
+	// CEL expression evaluated against the request identity and context.
+	Expression *string `json:"expression,omitempty" tf:"expression,omitempty"`
+}
+
+type PolicySetsRulesParameters struct {
+
+	// (String) CEL expression evaluated against the request identity and context.
+	// CEL expression evaluated against the request identity and context.
+	// +kubebuilder:validation:Optional
+	Expression *string `json:"expression" tf:"expression,omitempty"`
+}
+
+type RegistryNamespaceInitParameters struct {
 
 	// (Boolean) Irreversibly delete content on destroy. Apply this setting before destroying; never enabled automatically.
 	// Irreversibly delete content on destroy. Apply this setting before destroying; never enabled automatically.
@@ -201,14 +223,14 @@ type NamespaceInitParameters struct {
 	StorageQuotaBytes *float64 `json:"storageQuotaBytes,omitempty" tf:"storage_quota_bytes,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	Timeouts *NamespaceTimeoutsInitParameters `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
+	Timeouts *RegistryNamespaceTimeoutsInitParameters `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
 
 	// case zone identifier. Changing it replaces the namespace.
 	// Upper-case zone identifier. Changing it replaces the namespace.
 	Zone *string `json:"zone,omitempty" tf:"zone,omitempty"`
 }
 
-type NamespaceObservation struct {
+type RegistryNamespaceObservation struct {
 
 	// (Attributes) Current effective namespace access mode. (see below for nested schema)
 	AccessMode *AccessModeObservation `json:"accessMode,omitempty" tf:"access_mode,omitempty"`
@@ -253,7 +275,7 @@ type NamespaceObservation struct {
 	StorageQuotaBytes *float64 `json:"storageQuotaBytes,omitempty" tf:"storage_quota_bytes,omitempty"`
 
 	// (Attributes) (see below for nested schema)
-	Timeouts *NamespaceTimeoutsObservation `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
+	Timeouts *RegistryNamespaceTimeoutsObservation `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
 
 	// (String) Last update timestamp in RFC3339 format.
 	// Last update timestamp in RFC3339 format.
@@ -267,7 +289,7 @@ type NamespaceObservation struct {
 	Zone *string `json:"zone,omitempty" tf:"zone,omitempty"`
 }
 
-type NamespaceParameters struct {
+type RegistryNamespaceParameters struct {
 
 	// (Boolean) Irreversibly delete content on destroy. Apply this setting before destroying; never enabled automatically.
 	// Irreversibly delete content on destroy. Apply this setting before destroying; never enabled automatically.
@@ -285,7 +307,7 @@ type NamespaceParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	Timeouts *NamespaceTimeoutsParameters `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
+	Timeouts *RegistryNamespaceTimeoutsParameters `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
 
 	// case zone identifier. Changing it replaces the namespace.
 	// Upper-case zone identifier. Changing it replaces the namespace.
@@ -293,7 +315,7 @@ type NamespaceParameters struct {
 	Zone *string `json:"zone,omitempty" tf:"zone,omitempty"`
 }
 
-type NamespaceTimeoutsInitParameters struct {
+type RegistryNamespaceTimeoutsInitParameters struct {
 
 	// (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -312,7 +334,7 @@ type NamespaceTimeoutsInitParameters struct {
 	Update *string `json:"update,omitempty" tf:"update,omitempty"`
 }
 
-type NamespaceTimeoutsObservation struct {
+type RegistryNamespaceTimeoutsObservation struct {
 
 	// (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -331,7 +353,7 @@ type NamespaceTimeoutsObservation struct {
 	Update *string `json:"update,omitempty" tf:"update,omitempty"`
 }
 
-type NamespaceTimeoutsParameters struct {
+type RegistryNamespaceTimeoutsParameters struct {
 
 	// (String) A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -352,28 +374,6 @@ type NamespaceTimeoutsParameters struct {
 	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 	// +kubebuilder:validation:Optional
 	Update *string `json:"update,omitempty" tf:"update,omitempty"`
-}
-
-type PolicySetsRulesInitParameters struct {
-
-	// (String) CEL expression evaluated against the request identity and context.
-	// CEL expression evaluated against the request identity and context.
-	Expression *string `json:"expression,omitempty" tf:"expression,omitempty"`
-}
-
-type PolicySetsRulesObservation struct {
-
-	// (String) CEL expression evaluated against the request identity and context.
-	// CEL expression evaluated against the request identity and context.
-	Expression *string `json:"expression,omitempty" tf:"expression,omitempty"`
-}
-
-type PolicySetsRulesParameters struct {
-
-	// (String) CEL expression evaluated against the request identity and context.
-	// CEL expression evaluated against the request identity and context.
-	// +kubebuilder:validation:Optional
-	Expression *string `json:"expression" tf:"expression,omitempty"`
 }
 
 type UpdatedByInitParameters struct {
@@ -393,10 +393,10 @@ type UpdatedByObservation struct {
 type UpdatedByParameters struct {
 }
 
-// NamespaceSpec defines the desired state of Namespace
-type NamespaceSpec struct {
+// RegistryNamespaceSpec defines the desired state of RegistryNamespace
+type RegistryNamespaceSpec struct {
 	v2.ClusterManagedResourceSpec `json:",inline"`
-	ForProvider                   NamespaceParameters `json:"forProvider"`
+	ForProvider                   RegistryNamespaceParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -407,50 +407,50 @@ type NamespaceSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider NamespaceInitParameters `json:"initProvider,omitempty"`
+	InitProvider RegistryNamespaceInitParameters `json:"initProvider,omitempty"`
 }
 
-// NamespaceStatus defines the observed state of Namespace.
-type NamespaceStatus struct {
+// RegistryNamespaceStatus defines the observed state of RegistryNamespace.
+type RegistryNamespaceStatus struct {
 	v2.ManagedResourceStatus `json:",inline"`
-	AtProvider               NamespaceObservation `json:"atProvider,omitempty"`
+	AtProvider               RegistryNamespaceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Namespace is the Schema for the Namespaces API. Manages a Container Registry namespace and its storage quota. Initial access configuration is historical create-only input. The resource never automatically adopts an existing namespace. Destroy refuses to delete stored content unless force_destroy was applied beforehand. Action deadlines default to 20 minutes and are independent of HTTP attempt timeouts. An interrupted create can leave a tainted resource. Inspect the remote namespace and explicitly import it when private recovery state is unavailable.
+// RegistryNamespace is the Schema for the RegistryNamespaces API. Manages a Container Registry namespace and its storage quota. Initial access configuration is historical create-only input. The resource never automatically adopts an existing namespace. Destroy refuses to delete stored content unless force_destroy was applied beforehand. Action deadlines default to 20 minutes and are independent of HTTP attempt timeouts. An interrupted create can leave a tainted resource. Inspect the remote namespace and explicitly import it when private recovery state is unavailable.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"
 // +kubebuilder:printcolumn:name="AGE",type="date",JSONPath=".metadata.creationTimestamp"
 // +kubebuilder:resource:scope=Cluster,categories={crossplane,managed,coreweave}
-type Namespace struct {
+type RegistryNamespace struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.zone) || (has(self.initProvider) && has(self.initProvider.zone))",message="spec.forProvider.zone is a required parameter"
-	Spec   NamespaceSpec   `json:"spec"`
-	Status NamespaceStatus `json:"status,omitempty"`
+	Spec   RegistryNamespaceSpec   `json:"spec"`
+	Status RegistryNamespaceStatus `json:"status,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 
-// NamespaceList contains a list of Namespaces
-type NamespaceList struct {
+// RegistryNamespaceList contains a list of RegistryNamespaces
+type RegistryNamespaceList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []Namespace `json:"items"`
+	Items           []RegistryNamespace `json:"items"`
 }
 
 // Repository type metadata.
 var (
-	Namespace_Kind             = "Namespace"
-	Namespace_GroupKind        = schema.GroupKind{Group: CRDGroup, Kind: Namespace_Kind}.String()
-	Namespace_KindAPIVersion   = Namespace_Kind + "." + CRDGroupVersion.String()
-	Namespace_GroupVersionKind = CRDGroupVersion.WithKind(Namespace_Kind)
+	RegistryNamespace_Kind             = "RegistryNamespace"
+	RegistryNamespace_GroupKind        = schema.GroupKind{Group: CRDGroup, Kind: RegistryNamespace_Kind}.String()
+	RegistryNamespace_KindAPIVersion   = RegistryNamespace_Kind + "." + CRDGroupVersion.String()
+	RegistryNamespace_GroupVersionKind = CRDGroupVersion.WithKind(RegistryNamespace_Kind)
 )
 
 func init() {
-	SchemeBuilder.Register(&Namespace{}, &NamespaceList{})
+	SchemeBuilder.Register(&RegistryNamespace{}, &RegistryNamespaceList{})
 }

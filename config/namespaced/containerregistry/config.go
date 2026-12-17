@@ -9,8 +9,8 @@ import (
 )
 
 // Configure configures the containerregistry group. The per-namespace
-// singletons reference the Namespace by its external name, which is the
-// namespace name.
+// singletons reference the RegistryNamespace by its external name, which is
+// the namespace name.
 func Configure(p *config.Provider) {
 	for _, name := range []string{
 		"coreweave_container_registry_access_configuration",

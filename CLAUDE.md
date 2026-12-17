@@ -53,12 +53,16 @@ can quickly find the files and configuration involved in common tasks
 
 Groups follow the upstream service prefixes with the underscores removed;
 kinds are the remaining words of the Terraform resource name, with
-initialisms kept upper-case (`VPC`, `OIDCConfig`).
+initialisms kept upper-case (`VPC`, `OIDCConfig`). No kind may be
+`Namespace`: the API server reads `namespaces/<name>` in the URL of a
+cluster-scoped object as a request namespace, so a cluster-scoped CRD with the
+plural `namespaces` can't be read, updated or deleted by name. The registry
+namespace is therefore `RegistryNamespace` in both scopes.
 
 | API group            | Kinds                                                                                                                                | Terraform resources                        |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
 | `cks`                | Cluster                                                                                                                              | `coreweave_cks_cluster`                    |
-| `containerregistry`  | Namespace, AccessConfiguration, LifecyclePolicy                                                                                      | `coreweave_container_registry_*`           |
+| `containerregistry`  | RegistryNamespace, AccessConfiguration, LifecyclePolicy                                                                              | `coreweave_container_registry_*`           |
 | `inference`          | CapacityClaim, Deployment, Gateway                                                                                                   | `coreweave_inference_*`                    |
 | `networking`         | VPC                                                                                                                                  | `coreweave_networking_vpc`                 |
 | `objectstorage`      | Bucket, BucketInventory, BucketLifecycleConfiguration, BucketPolicy, BucketSettings, BucketVersioning, AccessKey, OrganizationAccessPolicy | `coreweave_object_storage_*`               |
@@ -79,7 +83,7 @@ External names, by the shape of the upstream identifier
   creation in the upstream import format, so `bucket` stays a referenceable
   spec field.
 - **Canonical API names** (`namespaces/<name>` and its `/accessConfiguration`
-  and `/lifecyclePolicy` singletons): Namespace uses
+  and `/lifecyclePolicy` singletons): RegistryNamespace uses
   `TemplatedStringAsIdentifier` with the namespace name as external name; the
   singletons take the canonical name after the first read and keep `namespace`
   referenceable.

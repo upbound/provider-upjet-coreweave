@@ -27,7 +27,7 @@ spec:
 ---
 
 apiVersion: containerregistry.coreweave.upbound.io/v1beta1
-kind: Namespace
+kind: RegistryNamespace
 metadata:
   annotations:
     meta.upbound.io/example-id: containerregistry/v1beta1/accessconfiguration

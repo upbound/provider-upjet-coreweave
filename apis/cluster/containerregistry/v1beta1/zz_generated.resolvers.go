@@ -27,8 +27,8 @@ func (mg *AccessConfiguration) ResolveReferences(ctx context.Context, c client.R
 		Reference:    mg.Spec.ForProvider.NamespaceRef,
 		Selector:     mg.Spec.ForProvider.NamespaceSelector,
 		To: reference.To{
-			List:    &NamespaceList{},
-			Managed: &Namespace{},
+			List:    &RegistryNamespaceList{},
+			Managed: &RegistryNamespace{},
 		},
 	})
 	if err != nil {
@@ -44,8 +44,8 @@ func (mg *AccessConfiguration) ResolveReferences(ctx context.Context, c client.R
 		Reference:    mg.Spec.InitProvider.NamespaceRef,
 		Selector:     mg.Spec.InitProvider.NamespaceSelector,
 		To: reference.To{
-			List:    &NamespaceList{},
-			Managed: &Namespace{},
+			List:    &RegistryNamespaceList{},
+			Managed: &RegistryNamespace{},
 		},
 	})
 	if err != nil {
@@ -71,8 +71,8 @@ func (mg *LifecyclePolicy) ResolveReferences(ctx context.Context, c client.Reade
 		Reference:    mg.Spec.ForProvider.NamespaceRef,
 		Selector:     mg.Spec.ForProvider.NamespaceSelector,
 		To: reference.To{
-			List:    &NamespaceList{},
-			Managed: &Namespace{},
+			List:    &RegistryNamespaceList{},
+			Managed: &RegistryNamespace{},
 		},
 	})
 	if err != nil {
@@ -88,8 +88,8 @@ func (mg *LifecyclePolicy) ResolveReferences(ctx context.Context, c client.Reade
 		Reference:    mg.Spec.InitProvider.NamespaceRef,
 		Selector:     mg.Spec.InitProvider.NamespaceSelector,
 		To: reference.To{
-			List:    &NamespaceList{},
-			Managed: &Namespace{},
+			List:    &RegistryNamespaceList{},
+			Managed: &RegistryNamespace{},
 		},
 	})
 	if err != nil {
