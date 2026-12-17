@@ -12,7 +12,7 @@ import (
 	cluster "github.com/upbound/provider-coreweave/internal/controller/cluster/cks/cluster"
 	accessconfiguration "github.com/upbound/provider-coreweave/internal/controller/cluster/containerregistry/accessconfiguration"
 	lifecyclepolicy "github.com/upbound/provider-coreweave/internal/controller/cluster/containerregistry/lifecyclepolicy"
-	namespace "github.com/upbound/provider-coreweave/internal/controller/cluster/containerregistry/namespace"
+	registrynamespace "github.com/upbound/provider-coreweave/internal/controller/cluster/containerregistry/registrynamespace"
 	capacityclaim "github.com/upbound/provider-coreweave/internal/controller/cluster/inference/capacityclaim"
 	deployment "github.com/upbound/provider-coreweave/internal/controller/cluster/inference/deployment"
 	gateway "github.com/upbound/provider-coreweave/internal/controller/cluster/inference/gateway"
@@ -37,7 +37,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		cluster.Setup,
 		accessconfiguration.Setup,
 		lifecyclepolicy.Setup,
-		namespace.Setup,
+		registrynamespace.Setup,
 		capacityclaim.Setup,
 		deployment.Setup,
 		gateway.Setup,
@@ -68,7 +68,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		cluster.SetupGated,
 		accessconfiguration.SetupGated,
 		lifecyclepolicy.SetupGated,
-		namespace.SetupGated,
+		registrynamespace.SetupGated,
 		capacityclaim.SetupGated,
 		deployment.SetupGated,
 		gateway.SetupGated,
@@ -98,7 +98,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		cluster.SetupWebhookWithManager,
 		accessconfiguration.SetupWebhookWithManager,
 		lifecyclepolicy.SetupWebhookWithManager,
-		namespace.SetupWebhookWithManager,
+		registrynamespace.SetupWebhookWithManager,
 		capacityclaim.SetupWebhookWithManager,
 		deployment.SetupWebhookWithManager,
 		gateway.SetupWebhookWithManager,

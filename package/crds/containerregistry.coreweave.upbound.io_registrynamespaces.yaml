@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.23.0
-  name: namespaces.containerregistry.coreweave.upbound.io
+  name: registrynamespaces.containerregistry.coreweave.upbound.io
 spec:
   group: containerregistry.coreweave.upbound.io
   names:
@@ -12,10 +12,10 @@ spec:
     - crossplane
     - managed
     - coreweave
-    kind: Namespace
-    listKind: NamespaceList
-    plural: namespaces
-    singular: namespace
+    kind: RegistryNamespace
+    listKind: RegistryNamespaceList
+    plural: registrynamespaces
+    singular: registrynamespace
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -34,14 +34,14 @@ spec:
     name: v1beta1
     schema:
       openAPIV3Schema:
-        description: Namespace is the Schema for the Namespaces API. Manages a Container
-          Registry namespace and its storage quota. Initial access configuration is
-          historical create-only input. The resource never automatically adopts an
-          existing namespace. Destroy refuses to delete stored content unless force_destroy
-          was applied beforehand. Action deadlines default to 20 minutes and are independent
-          of HTTP attempt timeouts. An interrupted create can leave a tainted resource.
-          Inspect the remote namespace and explicitly import it when private recovery
-          state is unavailable.
+        description: RegistryNamespace is the Schema for the RegistryNamespaces API.
+          Manages a Container Registry namespace and its storage quota. Initial access
+          configuration is historical create-only input. The resource never automatically
+          adopts an existing namespace. Destroy refuses to delete stored content unless
+          force_destroy was applied beforehand. Action deadlines default to 20 minutes
+          and are independent of HTTP attempt timeouts. An interrupted create can
+          leave a tainted resource. Inspect the remote namespace and explicitly import
+          it when private recovery state is unavailable.
         properties:
           apiVersion:
             description: |-
@@ -61,7 +61,7 @@ spec:
           metadata:
             type: object
           spec:
-            description: NamespaceSpec defines the desired state of Namespace
+            description: RegistryNamespaceSpec defines the desired state of RegistryNamespace
             properties:
               deletionPolicy:
                 default: Delete
@@ -378,7 +378,7 @@ spec:
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.zone)
                 || (has(self.initProvider) && has(self.initProvider.zone))'
           status:
-            description: NamespaceStatus defines the observed state of Namespace.
+            description: RegistryNamespaceStatus defines the observed state of RegistryNamespace.
             properties:
               atProvider:
                 properties:

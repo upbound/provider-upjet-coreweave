@@ -17,14 +17,14 @@ type AccessConfigurationInitParameters struct {
 
 	// images. Changing it replaces this policy resource.
 	// Parent namespace name, such as example-images. Changing it replaces this policy resource.
-	// +crossplane:generate:reference:type=github.com/upbound/provider-coreweave/apis/namespaced/containerregistry/v1beta1.Namespace
+	// +crossplane:generate:reference:type=github.com/upbound/provider-coreweave/apis/namespaced/containerregistry/v1beta1.RegistryNamespace
 	Namespace *string `json:"namespace,omitempty" tf:"namespace,omitempty"`
 
-	// Reference to a Namespace in containerregistry to populate namespace.
+	// Reference to a RegistryNamespace in containerregistry to populate namespace.
 	// +kubebuilder:validation:Optional
 	NamespaceRef *v2.NamespacedReference `json:"namespaceRef,omitempty" tf:"-"`
 
-	// Selector for a Namespace in containerregistry to populate namespace.
+	// Selector for a RegistryNamespace in containerregistry to populate namespace.
 	// +kubebuilder:validation:Optional
 	NamespaceSelector *v2.NamespacedSelector `json:"namespaceSelector,omitempty" tf:"-"`
 
@@ -84,15 +84,15 @@ type AccessConfigurationParameters struct {
 
 	// images. Changing it replaces this policy resource.
 	// Parent namespace name, such as example-images. Changing it replaces this policy resource.
-	// +crossplane:generate:reference:type=github.com/upbound/provider-coreweave/apis/namespaced/containerregistry/v1beta1.Namespace
+	// +crossplane:generate:reference:type=github.com/upbound/provider-coreweave/apis/namespaced/containerregistry/v1beta1.RegistryNamespace
 	// +kubebuilder:validation:Optional
 	Namespace *string `json:"namespace,omitempty" tf:"namespace,omitempty"`
 
-	// Reference to a Namespace in containerregistry to populate namespace.
+	// Reference to a RegistryNamespace in containerregistry to populate namespace.
 	// +kubebuilder:validation:Optional
 	NamespaceRef *v2.NamespacedReference `json:"namespaceRef,omitempty" tf:"-"`
 
-	// Selector for a Namespace in containerregistry to populate namespace.
+	// Selector for a RegistryNamespace in containerregistry to populate namespace.
 	// +kubebuilder:validation:Optional
 	NamespaceSelector *v2.NamespacedSelector `json:"namespaceSelector,omitempty" tf:"-"`
 

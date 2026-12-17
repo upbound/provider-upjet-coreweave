@@ -75,8 +75,8 @@ spec:
                       Parent namespace name, such as example-images. Changing it replaces this policy resource.
                     type: string
                   namespaceRef:
-                    description: Reference to a Namespace in containerregistry to
-                      populate namespace.
+                    description: Reference to a RegistryNamespace in containerregistry
+                      to populate namespace.
                     properties:
                       name:
                         description: Name of the referenced object.
@@ -113,8 +113,8 @@ spec:
                     - name
                     type: object
                   namespaceSelector:
-                    description: Selector for a Namespace in containerregistry to
-                      populate namespace.
+                    description: Selector for a RegistryNamespace in containerregistry
+                      to populate namespace.
                     properties:
                       matchControllerRef:
                         description: |-
@@ -227,8 +227,8 @@ spec:
                       Parent namespace name, such as example-images. Changing it replaces this policy resource.
                     type: string
                   namespaceRef:
-                    description: Reference to a Namespace in containerregistry to
-                      populate namespace.
+                    description: Reference to a RegistryNamespace in containerregistry
+                      to populate namespace.
                     properties:
                       name:
                         description: Name of the referenced object.
@@ -265,8 +265,8 @@ spec:
                     - name
                     type: object
                   namespaceSelector:
-                    description: Selector for a Namespace in containerregistry to
-                      populate namespace.
+                    description: Selector for a RegistryNamespace in containerregistry
+                      to populate namespace.
                     properties:
                       matchControllerRef:
                         description: |-

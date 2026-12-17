@@ -1,0 +1,13 @@
+apiVersion: containerregistry.coreweave.upbound.io/v1beta1
+kind: RegistryNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: containerregistry/v1beta1/registrynamespace
+  labels:
+    testing.upbound.io/example-name: containerregistry-v1beta1-registrynamespace
+  name: example-registrynamespace
+spec:
+  forProvider:
+    zone: US-LAB-01A
+    storageQuotaBytes: 107374182400
+    forceDestroy: false

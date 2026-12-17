@@ -13,4 +13,4 @@ func (tr *AccessConfiguration) Hub() {}
 func (tr *LifecyclePolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *Namespace) Hub() {}
+func (tr *RegistryNamespace) Hub() {}
